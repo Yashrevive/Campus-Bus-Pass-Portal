@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Transport Pass System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2>Campus Bus Pass Portal</h2>
+    <div id="topBar" style="display:none;">
+      <span id="userLabel"></span>
+      <button class="btn-light" onclick="toggleAdmin()">Admin Unlock</button>
+      <button class="btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- LOGIN & REGISTER BOX -->
+  <div id="loginBox" class="box auth-box">
+    <h3 id="authTitle">Student / Admin Login</h3>
+
+    <!-- Name field appears only when creating an account -->
+    <div id="nameField" style="display:none;">
+      <input type="text" id="uname" placeholder="Enter Full Name">
+    </div>
+
+    <input type="text" id="uid" placeholder="Reg ID (e.g. 12617334) or admin">
+    <input type="password" id="upass" placeholder="Password (1234 or admin123)">
+
+    <div id="loginBtns">
+      <button onclick="login()">Login</button>
+      <button class="btn-gray" onclick="showRegister(true)">Create Student Account</button>
+    </div>
+
+    <div id="regBtns" style="display:none;">
+      <button onclick="register()">Save & Register</button>
+      <button class="btn-gray" onclick="showRegister(false)">Back to Login</button>
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL -->
+  <div id="mainApp" class="container" style="display:none;">
+
+    <!-- Summary Counts -->
+    <div class="row">
+      <div class="card">Approved: <strong id="cApp">0</strong></div>
+      <div class="card">Pending: <strong id="cPen">0</strong></div>
+      <div class="card">Expired: <strong id="cExp">0</strong></div>
+    </div>
+
+    <div class="row">
+      <!-- Apply Form -->
+      <div class="box half">
+        <h3>Apply for Bus Pass</h3>
+        <input type="text" id="sName" placeholder="Student Name">
+        <input type="text" id="sId" placeholder="8-Digit Reg ID" readonly>
+        <select id="sRoute" onchange="calcFee()">
+          <option value="">-- Select Route --</option>
+          <option value="Phagwara Junction">R-101: Phagwara (Rs. 1200/mo)</option>
+          <option value="Jalandhar Cantt">R-102: Jalandhar (Rs. 1800/mo)</option>
+          <option value="BH6 Shuttle">R-103: BH6 Shuttle (Rs. 500/mo)</option>
+        </select>
+        <select id="sPlan" onchange="calcFee()">
+          <option value="Monthly">Monthly (30 Days)</option>
+          <option value="Semester">Semester (150 Days)</option>
+        </select>
+        <p>Fee: <strong id="feeText">Rs. 0</strong></p>
+        <button onclick="applyPass()">Submit Request</button>
+      </div>
+
+      <!-- Restricted Admin Panel -->
+      <div class="box half">
+        <h3>Admin Panel <span id="lockBadge" class="tag-red">Restricted Access</span></h3>
+        <p id="adminMsg">Approval controls are locked. Only Admin can unlock them with password <b>admin123</b>.</p>
+        <button id="lockBtn" onclick="toggleAdmin()">Enter Admin Password</button>
+      </div>
+    </div>
+
+    <!-- Search, Filter & Table -->
+    <div class="box">
+      <h3>Pass Status & Tracking</h3>
+      <div class="row">
+        <input type="text" id="search" onkeyup="render()" placeholder="Search name or route...">
+        <select id="filter" onchange="render()">
+          <option value="All">All Status</option>
+          <option value="Approved">Approved</option>
+          <option value="Pending">Pending</option>
+          <option value="Expired">Expired</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Student</th><th>Route</th><th>Plan & Fee</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
