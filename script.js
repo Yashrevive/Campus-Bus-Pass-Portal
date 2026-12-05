@@ -58,7 +58,7 @@ function showPortal() {
   document.getElementById("mainApp").style.display = "block";
   document.getElementById("topBar").style.display = "block";
   document.getElementById("sName").value = isAdmin ? "" : currentName;
-  document.getElementById("sId").value = isAdmin ? "12617334" : currentId;
+  document.getElementById("sId").value = isAdmin ? "" : currentId;
   updateAdminUI();
   render();
 }
@@ -89,7 +89,7 @@ function updateAdminUI() {
   badge.className = isAdmin ? "tag-green" : "tag-red";
   document.getElementById("adminMsg").innerText = isAdmin
     ? "Admin Mode Active: You can approve or renew passes below."
-    : "Approval controls are locked. Only Admin can unlock them with password admin123.";
+    : "Approval controls are locked. Only Admin can unlock them with password.";
   document.getElementById("lockBtn").innerText = isAdmin ? "Lock Admin Panel" : "Enter Admin Password";
 }
 
